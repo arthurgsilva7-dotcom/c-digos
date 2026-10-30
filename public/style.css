@@ -1,0 +1,267 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #222;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #071a35;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    color: #00c8ff;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #00c8ff;
+}
+
+/* Botão de login no cabeçalho */
+nav .botao-entrar {
+    display: inline-block;
+    background-color: #00c8ff;
+    color: #071a35;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 20px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+nav .botao-entrar:hover {
+    background-color: white;
+    color: #071a35;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 200, 255, 0.3);
+}
+
+/* Banner Principal (Landing Page) */
+.banner {
+    /* Degradê reforçado no topo (180deg) para fundir com o cabeçalho */
+    background: linear-gradient(180deg, #071a35 0%, rgba(7, 26, 53, 0.75) 45%, rgba(7, 89, 133, 0.85) 100%),
+                url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 130px 20px 100px 20px;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.banner h2 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    letter-spacing: -0.5px;
+}
+
+.banner p {
+    font-size: 1.15rem;
+    max-width: 650px;
+    margin: 0 auto 30px auto;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* Botões Globais */
+.botao {
+    display: inline-block;
+    background-color: #00c8ff;
+    color: #071a35;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 200, 255, 0.25);
+}
+
+.botao:hover {
+    background-color: #ffffff;
+    color: #071a35;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
+}
+
+/* Seções */
+section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: #075985;
+    margin-bottom: 20px;
+}
+
+.sobre p {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* Missão, Visão e Valores */
+.objetivos,
+.lista-servicos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.objetivos {
+    padding-top: 10px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    flex: 1 1 230px;
+    max-width: 350px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    color: #0284c7;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   SEÇÃO DE PRODUTOS
+========================= */
+.produtos {
+    background-color: #ffffff;
+}
+
+.lista-produtos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card-produto {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.imagem-produto {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #f4f7fb;
+}
+
+.preco {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #075985;
+    background-color: #e8f4fa;
+    padding: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.botao-comprar {
+    display: block;
+    width: 100%;
+    background-color: #00c8ff;
+    color: #071a35;
+    padding: 10px 0;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-sizing: border-box;
+}
+
+.botao-comprar:hover {
+    background-color: #071a35;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Serviços */
+.servicos {
+    background-color: #e8f4fa;
+}
+
+/* Contato */
+.contato {
+    background-color: white;
+}
+
+/* Rodapé (Última Parte) com Borda de Destaque */
+footer {
+    background-color: #071a35;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 4px solid #00c8ff; /* Borda superior em destaque */
+    border-radius: 12px 12px 0 0;  /* Cantos superiores arredondados */
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    nav a {
+        margin-left: 0;
+    }
+    nav .botao-entrar {
+        margin-left: 0;
+    }
+    .banner {
+        padding: 90px 15px 70px 15px;
+    }
+    .banner h2 {
+        font-size: 28px;
+    }
+    section {
+        padding: 40px 5%;
+    }
+}
