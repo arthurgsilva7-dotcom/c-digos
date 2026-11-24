@@ -1,0 +1,41 @@
+<%- include('../includes/header', { titulo: 'Editar estoque', usuario }) %>
+
+<main class="admin-container usuarios-pagina">
+    <section class="formulario-estoque">
+        <h2 class="usuarios-subtitulo">Editar estoque: <%= estoqueItem.produto_nome %></h2>
+
+        <p><strong>ID do estoque:</strong> <%= estoqueItem.id_estoque %></p>
+        <p><strong>ID do produto:</strong> <%= estoqueItem.id_produto %></p>
+
+        <form action="/estoque/<%= estoqueItem.id_estoque %>/editar" method="POST">
+            <label for="quantidade_atual">Quantidade atual</label>
+            <input
+                id="quantidade_atual"
+                name="quantidade_atual"
+                type="number"
+                min="0"
+                step="1"
+                value="<%= estoqueItem.quantidade_atual %>"
+                required
+            >
+
+            <label for="quantidade_minima">Quantidade mínima</label>
+            <input
+                id="quantidade_minima"
+                name="quantidade_minima"
+                type="number"
+                min="0"
+                step="1"
+                value="<%= estoqueItem.quantidade_minima %>"
+                required
+            >
+
+            <div class="formulario-usuario-acoes">
+                <button class="botao-usuario" type="submit">Salvar alterações</button>
+                <a class="botao-usuario botao-usuario-secundario" href="/estoque">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<%- include('../includes/footer.ejs') %>

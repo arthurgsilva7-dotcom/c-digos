@@ -1,0 +1,51 @@
+<%- include('../includes/header', { titulo: 'Estoque', usuario }) %>
+
+<main class="admin-container usuarios-pagina">
+    <div class="usuarios-cabecalho-lista">
+        <h2 class="usuarios-subtitulo">Produtos em estoque</h2>
+        <a class="botao-usuario" href="/estoque/novo">Novo estoque</a>
+    </div>
+
+    <% if (estoque.length === 0) { %>
+        <p class="usuarios-vazio">Nenhum produto vinculado ao estoque.</p>
+    <% } else { %>
+        <div class="usuarios-tabela-container">
+            <table class="usuarios-tabela">
+                <thead>
+                    <tr>
+                        
+                        <th scope="col">ID do produto</th>
+                        <th scope="col">Produto</th>
+                        <th scope="col">Quantidade atual</th>
+                        <th scope="col">Quantidade mínima</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% estoque.forEach((item) => { %>
+                        <tr>
+                            
+                            <td><%= item.id_produto %></td>
+                            <td><%= item.produto_nome %></td>
+                            <td>
+                                <span class="estoque-quantidade <%= Number(item.quantidade_atual) <= Number(item.quantidade_minima) ? 'estoque-baixo' : '' %>">
+                                    <%= item.quantidade_atual %>
+                                </span>
+                            </td>
+                            <td>
+                                <%= item.quantidade_minima %>
+                            </td>
+                            <td>
+                                <a class="botao-usuario botao-usuario-secundario" href="/estoque/<%= item.id_estoque %>/editar">
+                                    Editar estoque
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</main>
+
+<%- include('../includes/footer.ejs') %>

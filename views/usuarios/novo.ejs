@@ -1,0 +1,31 @@
+<%- include('../includes/header', { titulo: 'Novo usuário', usuario }) %>
+
+<main class="admin-container usuarios-pagina">
+    <section class="formulario-usuario">
+        <h2 class="usuarios-subtitulo">Adicionar usuário</h2>
+
+        <form action="/usuarios" method="POST">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" maxlength="100" required>
+
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" maxlength="100" required>
+
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" required>
+
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+                <option value="ativo">Ativo</option>
+                <option value="inativo">Inativo</option>
+            </select>
+
+            <div class="formulario-usuario-acoes">
+                <button class="botao-usuario" type="submit">Salvar usuário</button>
+                <a class="botao-usuario botao-usuario-secundario" href="/usuarios">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<%- include('../includes/footer.ejs') %>

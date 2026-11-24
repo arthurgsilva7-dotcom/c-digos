@@ -1,0 +1,52 @@
+<%- include('../includes/header', { titulo: 'Novo estoque', usuario }) %>
+
+<main class="admin-container usuarios-pagina">
+    <section class="formulario-estoque">
+        <h2 class="usuarios-subtitulo">Adicionar produto ao estoque</h2>
+
+        <% if (produtos.length === 0) { %>
+            <p class="usuarios-vazio">Todos os produtos cadastrados já possuem estoque.</p>
+        <% } else { %>
+            <form action="/estoque" method="POST">
+                <label for="id_produto">Produto</label>
+                <select id="id_produto" name="id_produto" required>
+                    <option value="">Selecione um produto</option>
+                    <% produtos.forEach((produto) => { %>
+                        <option value="<%= produto.id_produto %>">
+                            ID <%= produto.id_produto %> — <%= produto.nome %>
+                        </option>
+                    <% }) %>
+                </select>
+
+                <label for="quantidade_atual">Quantidade atual</label>
+                <input
+                    id="quantidade_atual"
+                    name="quantidade_atual"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="0"
+                    required
+                >
+
+                <label for="quantidade_minima">Quantidade mínima</label>
+                <input
+                    id="quantidade_minima"
+                    name="quantidade_minima"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="0"
+                    required
+                >
+
+                <div class="formulario-usuario-acoes">
+                    <button class="botao-usuario" type="submit">Adicionar ao estoque</button>
+                    <a class="botao-usuario botao-usuario-secundario" href="/estoque">Cancelar</a>
+                </div>
+            </form>
+        <% } %>
+    </section>
+</main>
+
+<%- include('../includes/footer.ejs') %>

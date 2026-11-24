@@ -1,0 +1,68 @@
+<%- include('../includes/header', { titulo: 'Novo produto', usuario }) %>
+
+<main class="admin-container usuarios-pagina">
+    <section class="formulario-usuario">
+        <h2 class="usuarios-subtitulo">Adicionar produto</h2>
+
+        <% if (categorias.length === 0) { %>
+            <p class="usuarios-vazio">
+                Cadastre uma categoria antes de adicionar um produto.
+                <a href="/categorias/novo">Criar categoria</a>
+            </p>
+        <% } else { %>
+            <form action="/produtos" method="POST">
+                <label for="nome">Nome</label>
+                <input id="nome" name="nome" type="text" maxlength="100" required>
+
+                <label for="descricao">Descrição</label>
+                <input id="descricao" name="descricao" type="text" maxlength="255">
+
+                <label for="url">Imagem do produto</label>
+                <select id="url" name="url" required>
+                    <option value="">Selecione a imagem do produto</option>
+                    <% imagens.forEach((imagem) => { %>
+                        <option value="<%= imagem.url %>">
+                            <%= imagem.produto %>
+                        </option>
+                    <% }) %>
+                </select>
+                <img id="produto-imagem-preview" class="produto-imagem-preview" alt="Prévia da imagem selecionada" hidden>
+
+                <label for="preco">Preço</label>
+                <input id="preco" name="preco" type="number" min="0" max="99999999.99" step="0.01" required>
+
+                <label for="quantidade">Quantidade</label>
+                <input id="quantidade" name="quantidade" type="number" min="0" step="1" value="0" required>
+
+                <label for="id_categoria">Categoria</label>
+                <select id="id_categoria" name="id_categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <% categorias.forEach((categoria) => { %>
+                        <option value="<%= categoria.id_categoria %>"><%= categoria.nome %></option>
+                    <% }) %>
+                </select>
+
+                <div class="formulario-usuario-acoes">
+                    <button class="botao-usuario" type="submit">Salvar produto</button>
+                    <a class="botao-usuario botao-usuario-secundario" href="/produtos">Cancelar</a>
+                </div>
+            </form>
+        <% } %>
+    </section>
+</main>
+
+<script>
+    const campoImagemProduto = document.getElementById('url');
+    const previaImagemProduto = document.getElementById('produto-imagem-preview');
+
+    if (campoImagemProduto && previaImagemProduto) {
+        campoImagemProduto.addEventListener('change', () => {
+            previaImagemProduto.hidden = !campoImagemProduto.value;
+            if (campoImagemProduto.value) {
+                previaImagemProduto.src = `/img/${campoImagemProduto.value}`;
+            }
+        });
+    }
+</script>
+
+<%- include('../includes/footer.ejs') %>

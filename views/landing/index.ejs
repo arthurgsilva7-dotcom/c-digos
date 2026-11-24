@@ -65,56 +65,23 @@
         <h2>Nossos Produtos</h2>
 
         <div class="lista-produtos">
-
-    <div class="card card-produto">
-        <img src="img/Gemini_Generated_Image_p7yekep7yekep7ye.jpg" alt="Processador Ryzen 5 5600" class="imagem-produto">
-        <h3>Processador Ryzen 5 5600</h3>
-        <p>Processador de 6 núcleos e alta performance.</p>
-        <span class="preco">R$ 699,90</span>
-        <a href="/login" class="botao-comprar">Comprar</a>
-    </div>
-
-    <div class="card card-produto">
-        <img src="/img/Gemini_Generated_Image_pvg25ppvg25ppvg2.jpg" alt="Placa de Vídeo RTX 4060" class="imagem-produto">
-        <h3>Placa de Vídeo RTX 4060</h3>
-        <p>Placa de vídeo com 8GB para alta taxa de quadros.</p>
-        <span class="preco">R$ 1.899,90</span>
-        <a href="/login" class="botao-comprar">Comprar</a>
-    </div>
-
-    <div class="card card-produto">
-        <img src="/img/Gemini_Generated_Image_pfj44fpfj44fpfj4.jpg" alt="Memória RAM 16GB DDR4" class="imagem-produto">
-        <h3>Memória RAM 16GB DDR4</h3>
-        <p>Memória de alta velocidade para computadores.</p>
-        <span class="preco">R$ 299,90</span>
-        <a href="/login" class="botao-comprar">Comprar</a>
-    </div>
-
-    <div class="card card-produto">
-        <img src="/img/Gemini_Generated_Image_ogmg2togmg2togmg.jpg" alt="SSD NVMe 1TB" class="imagem-produto">
-        <h3>SSD NVMe 1TB</h3>
-        <p>Armazenamento ultrarrápido para sistema e jogos.</p>
-        <span class="preco">R$ 449,90</span>
-        <a href="/login" class="botao-comprar">Comprar</a>
-    </div>
-
-    <div class="card card-produto">
-        <img src="/img/Gemini_Generated_Image_15kjk415kjk415kj.jpg" alt="Placa-Mãe B550" class="imagem-produto">
-        <h3>Placa-Mãe B550</h3>
-        <p>Placa-mãe completa para processadores AMD.</p>
-        <span class="preco">R$ 599,90</span>
-        <a href="/login" class="botao-comprar">Comprar</a>
-    </div>
-
-    <div class="card card-produto">
-        <img src="/img/Gemini_Generated_Image_l2zrtml2zrtml2zr.jpg" alt="Fonte 650W" class="imagem-produto">
-        <h3>Fonte 650W</h3>
-        <p>Fonte de alimentação com excelente eficiência.</p>
-        <span class="preco">R$ 399,90</span>
-        <a href="/login" class="botao-comprar">Comprar</a>
-    </div>
-
-</div>
+            <% produtos.forEach((produto) => { %>
+                <div class="card card-produto">
+                    <% if (produto.imagem_src) { %>
+                        <img
+                            src="<%= produto.imagem_src %>"
+                            alt="Imagem de <%= produto.nome %>"
+                            class="imagem-produto"
+                        >
+                    <% } %>
+                    <h3><%= produto.nome %></h3>
+                    <p><%= produto.descricao || 'Confira este produto.' %></p>
+                    <span class="preco">R$ <%= Number(produto.preco).toFixed(2).replace('.', ',') %></span>
+                    <a href="/login" class="botao-comprar">Comprar</a>
+                </div>
+            <% }) %>
+        </div>
+    </section>
 
     <section id="servicos" class="servicos">
         <h2>Nossos Serviços</h2>

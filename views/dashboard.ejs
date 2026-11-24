@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viltrum Tech - <%= locals.titulo || 'Admin' %></title>
+    <link rel="stylesheet" href="/admin.css">
+</head>
+
+<body>
+    <header class="admin-cabecalho">
+        <div class="admin-container">
+            
+            <!-- Linha Superior: Logo à esquerda e Menu/Saudação à direita (igual à imagem) -->
+            <div class="admin-cabecalho-superior">
+                <a class="admin-logo" href="/dashboard" aria-label="Ir para a página inicial do painel">
+                    Viltrum Tech
+                </a>
+
+                <div class="admin-direita">
+                    <nav class="admin-menu" aria-label="Navegação Administrativa">
+                        <ul>
+                            <li><a href="/dashboard">Dashboard</a></li>
+                            <li><a href="/categorias">Categorias</a></li>
+                            <li><a href="/produtos">Produtos</a></li>
+                            <li><a href="/usuarios">Usuários</a></li>
+                            <li><a href="/estoque">Estoque</a></li>
+                            <li><a href="/login" class="btn-sair">Sair</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Linha Inferior: Título da página e boas-vindas -->
+            <div class="admin-cabecalho-inferior">
+                <% if (locals.titulo) { %>
+                    <h1 class="admin-titulo"><%= titulo %></h1>
+                <% } %>
+
+                <% if (locals.usuario?.nome) { %>
+                    <div class="admin-usuario">
+                        <span>Bem-vindo, <strong><%= usuario.nome %></strong></span>
+                    </div>
+                <% } %>
+            </div>
+            
+        </div>
+    </header>
+
+    <main class="admin-container dashboard-conteudo">
+        <section class="dashboard-indicadores" aria-label="Resumo do sistema">
+            <article class="dashboard-card">
+                <h2>Produtos</h2>
+                <p class="dashboard-numero"><%= resumo.total_produtos %></p>
+            </article>
+            <article class="dashboard-card">
+                <h2>Categorias</h2>
+                <p class="dashboard-numero"><%= resumo.total_categorias %></p>
+            </article>
+            <article class="dashboard-card">
+                <h2>Usuários ativos</h2>
+                <p class="dashboard-numero"><%= resumo.usuarios_ativos %></p>
+                <p class="dashboard-detalhe">de <%= resumo.total_usuarios %> usuários</p>
+            </article>
+            <article class="dashboard-card">
+                <h2>Unidades em estoque</h2>
+                <p class="dashboard-numero"><%= resumo.unidades_estoque %></p>
+            </article>
+            <article class="dashboard-card dashboard-card-alerta">
+                <h2>Estoque baixo</h2>
+                <p class="dashboard-numero"><%= resumo.itens_estoque_baixo %></p>
+            </article>
+            <article class="dashboard-card">
+                <h2>Produtos sem estoque</h2>
+                <p class="dashboard-numero"><%= resumo.produtos_sem_estoque %></p>
+            </article>
+        </section>
+
+        <section class="dashboard-alertas">
+            <h2 class="usuarios-subtitulo">Produtos com estoque baixo</h2>
+            <% if (resumo.produtos_estoque_baixo.length === 0) { %>
+                <p class="usuarios-vazio">Nenhum produto abaixo da quantidade mínima.</p>
+            <% } else { %>
+                <div class="usuarios-tabela-container">
+                    <table class="usuarios-tabela">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID do produto</th>
+                                <th scope="col">Produto</th>
+                                <th scope="col">Quantidade atual</th>
+                                <th scope="col">Quantidade mínima</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% resumo.produtos_estoque_baixo.forEach((produto) => { %>
+                                <tr>
+                                    <td><%= produto.id_produto %></td>
+                                    <td><%= produto.nome %></td>
+                                    <td><%= produto.quantidade_atual %></td>
+                                    <td><%= produto.quantidade_minima %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-texto">
+            © 2026 Viltrum Tech - Todos os direitos reservados.
+        </div>
+    </footer>
+</body>
+</html>

@@ -235,3 +235,9 @@ body {
         gap: 8px;
     }
 }
+
+.erro-login {
+    color: #b42318;
+    text-align: center;
+    margin-bottom: 16px;
+}

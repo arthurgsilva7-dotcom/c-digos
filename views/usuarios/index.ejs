@@ -1,0 +1,52 @@
+<%- include('../includes/header', { titulo: 'Usuários', usuario }) %>
+
+<main class="admin-container usuarios-pagina">
+    <div class="usuarios-cabecalho-lista">
+        <h2 class="usuarios-subtitulo">Usuários cadastrados</h2>
+        <a class="botao-usuario" href="/usuarios/novo">Adicionar usuário</a>
+    </div>
+
+    <% if (usuarios.length === 0) { %>
+        <p class="usuarios-vazio">Nenhum usuário cadastrado.</p>
+    <% } else { %>
+        <div class="usuarios-tabela-container">
+            <table class="usuarios-tabela">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% usuarios.forEach((usuarioLista) => { %>
+                        <tr>
+                            <td><%= usuarioLista.id %></td>
+                            <td><%= usuarioLista.nome %></td>
+                            <td><%= usuarioLista.email %></td>
+                            <td>
+                                <span class="usuarios-status <%= usuarioLista.status === 'ativo' ? 'ativo' : 'inativo' %>">
+                                    <%= usuarioLista.status %>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="usuarios-acoes">
+                                    <a class="botao-usuario botao-usuario-secundario" href="/usuarios/<%= usuarioLista.id %>/editar">
+                                        Editar
+                                    </a>
+                                    <form action="/usuarios/<%= usuarioLista.id %>/excluir" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este usuário definitivamente?')">
+                                        <button class="botao-usuario botao-usuario-perigo" type="submit">Excluir</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</main>
+
+<%- include('../includes/footer.ejs') %>

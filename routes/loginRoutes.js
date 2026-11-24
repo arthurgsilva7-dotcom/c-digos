@@ -4,30 +4,28 @@ const BD = require('../db');
 
 const router = express.Router();
 
-// GET /login -> Exibe a página de login
 router.get('/', (req, res) => {
-    res.render('login', { erro: null }); // Removido o ponto de 'login.'
+    res.render('login', { erro: null });
 });
 
-// POST /login -> Processa a autenticação
-router.post('/', async (req, res) => { // Alterado de '/login.' para '/'
+router.post('/', async (req, res) => {
     try {
         const { email, senha } = req.body;
 
         const resultado = await BD.query(
-            'SELECT id, nome, email, senha, situacao FROM usuarios WHERE email = $1',
+            'SELECT id_usuario AS id, nome, email, senha, status FROM usuarios WHERE email = $1',
             [email]
         );
 
         if (resultado.rows.length === 0) {
             return res.status(401).render('login', {
-                erro: 'E-mail ou senha inválidos.'
+                erro: 'Login inválido.'
             });
         }
 
         const usuario = resultado.rows[0];
 
-        if (usuario.situacao !== 1) {
+        if (usuario.status !== 'ativo') {
             return res.status(403).render('login', {
                 erro: 'Este usuário está inativo.'
             });
@@ -37,7 +35,7 @@ router.post('/', async (req, res) => { // Alterado de '/login.' para '/'
 
         if (!senhaCorreta) {
             return res.status(401).render('login', {
-                erro: 'E-mail ou senha inválidos.'
+                erro: 'Login inválido.'
             });
         }
 
@@ -47,7 +45,7 @@ router.post('/', async (req, res) => { // Alterado de '/login.' para '/'
             email: usuario.email
         };
 
-        res.redirect('/admin');
+        res.redirect('/dashboard');
     } catch (erro) {
         console.error('Erro no login:', erro);
         res.status(500).send('Erro interno ao realizar login.');
@@ -62,8 +60,7 @@ router.post('/logout', (req, res) => {
 
         res.clearCookie('connect.sid');
         res.redirect('/login');
-    }
-);
+    });
 });
 
 module.exports = router;

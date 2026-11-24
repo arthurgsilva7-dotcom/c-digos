@@ -1,8 +1,10 @@
 
 const express = require('express');
 const session = require('express-session');
+const fs = require('fs');
 const path = require('path');
 const BD = require('./db');
+const { imagensProdutos, caminhoImagem } = require('./utils/imagensProdutos');
 
 const app = express();
 const PORTA = 3000;
@@ -49,14 +51,24 @@ const exigirLogin = require('./middlewares/autenticacao');
 app.get('/', async (req, res) => {
     try {
         const resultado = await BD.query(`
-            SELECT id_produto, nome, descricao, url, quantidade
-            FROM produtos;
+            SELECT id_produto, nome, descricao, url, preco, quantidade
+            FROM produtos
+            ORDER BY id_produto;
         `);
 
-  
-        console.log(resultado.rows); 
-        
-        res.render('landing/index', { produtos: resultado.rows });
+        const produtos = resultado.rows.map((produto) => {
+            const imagemPadrao = imagensProdutos.find(
+                (imagem) => imagem.produto.toLowerCase() === produto.nome.trim().toLowerCase()
+            );
+
+            return {
+                ...produto,
+                imagem_src: caminhoImagem(produto.url) ||
+                    (imagemPadrao ? caminhoImagem(imagemPadrao.url) : null)
+            };
+        });
+
+        res.render('landing/index', { produtos });
     } catch (erro) {
         console.error('Erro ao buscar produtos:', erro);
         res.status(500).send('Erro interno do servidor');
@@ -69,12 +81,26 @@ app.use('/login', loginRoutes);
 
 // Página administrativa protegida
 app.get('/admin', exigirLogin, (req, res) => {
-    res.render('admin');
+    res.redirect('/dashboard');
 });
 
 // Dashboard protegido
-app.get('/dashboard', exigirLogin, (req, res) => {
-    res.render('dashboard');
+app.get('/dashboard', exigirLogin, async (req, res) => {
+    try {
+        const consulta = await fs.promises.readFile(
+            path.join(__dirname, 'sql', 'dashboard.sql'),
+            'utf8'
+        );
+        const resultado = await BD.query(consulta);
+
+        res.render('dashboard', {
+            titulo: 'Dashboard',
+            resumo: resultado.rows[0]
+        });
+    } catch (erro) {
+        console.error('Erro ao carregar dashboard:', erro);
+        res.status(500).send('Erro ao carregar os dados do dashboard.');
+    }
 });
 
 // Rotas protegidas do sistema

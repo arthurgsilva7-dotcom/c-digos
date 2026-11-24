@@ -1,0 +1,97 @@
+<%- include('../includes/header', { titulo: 'Editar produto', usuario }) %>
+
+<main class="admin-container usuarios-pagina">
+    <section class="formulario-usuario">
+        <h2 class="usuarios-subtitulo">Editar produto</h2>
+
+        <form action="/produtos/<%= produto.id_produto %>/editar" method="POST">
+            <label for="nome">Nome</label>
+            <input
+                id="nome"
+                name="nome"
+                type="text"
+                maxlength="100"
+                value="<%= produto.nome %>"
+                required
+            >
+
+            <label for="descricao">Descrição</label>
+            <input
+                id="descricao"
+                name="descricao"
+                type="text"
+                maxlength="255"
+                value="<%= produto.descricao || '' %>"
+            >
+
+            <label for="url">Imagem do produto</label>
+            <select id="url" name="url" required>
+                <% imagens.forEach((imagem) => { %>
+                    <option
+                        value="<%= imagem.url %>"
+                        <%= produto.url === imagem.url ? 'selected' : '' %>
+                    ><%= imagem.produto %></option>
+                <% }) %>
+            </select>
+            <% if (imagemSrc) { %>
+                <img
+                    id="produto-imagem-preview"
+                    class="produto-imagem-preview"
+                    src="<%= imagemSrc %>"
+                    alt="Prévia da imagem de <%= produto.nome %>"
+                >
+            <% } else { %>
+                <img id="produto-imagem-preview" class="produto-imagem-preview" alt="Prévia da imagem selecionada" hidden>
+            <% } %>
+
+            <label for="preco">Preço</label>
+            <input
+                id="preco"
+                name="preco"
+                type="number"
+                min="0"
+                max="99999999.99"
+                step="0.01"
+                value="<%= produto.preco %>"
+                required
+            >
+
+            <label for="quantidade">Quantidade</label>
+            <input
+                id="quantidade"
+                name="quantidade"
+                type="number"
+                min="0"
+                step="1"
+                value="<%= produto.quantidade %>"
+                required
+            >
+
+            <label for="id_categoria">Categoria</label>
+            <select id="id_categoria" name="id_categoria" required>
+                <% categorias.forEach((categoria) => { %>
+                    <option
+                        value="<%= categoria.id_categoria %>"
+                        <%= Number(produto.id_categoria) === Number(categoria.id_categoria) ? 'selected' : '' %>
+                    ><%= categoria.nome %></option>
+                <% }) %>
+            </select>
+
+            <div class="formulario-usuario-acoes">
+                <button class="botao-usuario" type="submit">Salvar alterações</button>
+                <a class="botao-usuario botao-usuario-secundario" href="/produtos">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<script>
+    const campoImagemProduto = document.getElementById('url');
+    const previaImagemProduto = document.getElementById('produto-imagem-preview');
+
+    campoImagemProduto.addEventListener('change', () => {
+        previaImagemProduto.src = `/img/${campoImagemProduto.value}`;
+    });
+</script>
+
+<%- include('../includes/footer.ejs') %>

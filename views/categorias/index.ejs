@@ -1,0 +1,50 @@
+<%- include('../includes/header', { titulo: 'Categorias', usuario }) %>
+
+<main class="admin-container usuarios-pagina">
+    <div class="usuarios-cabecalho-lista">
+        <h2 class="usuarios-subtitulo">Categorias cadastradas</h2>
+        <a class="botao-usuario" href="/categorias/novo">Nova categoria</a>
+    </div>
+
+    <% if (categorias.length === 0) { %>
+        <p class="usuarios-vazio">Nenhuma categoria cadastrada.</p>
+    <% } else { %>
+        <div class="usuarios-tabela-container">
+            <table class="usuarios-tabela">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Descrição</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% categorias.forEach((categoria) => { %>
+                        <tr>
+                            <td><%= categoria.id_categoria %></td>
+                            <td><%= categoria.nome %></td>
+                            <td><%= categoria.descricao || '—' %></td>
+                            <td>
+                                <div class="usuarios-acoes">
+                                    <a class="botao-usuario botao-usuario-secundario" href="/categorias/<%= categoria.id_categoria %>/editar">
+                                        Editar
+                                    </a>
+                                    <form
+                                        action="/categorias/<%= categoria.id_categoria %>/excluir"
+                                        method="POST"
+                                        onsubmit="return confirm('Tem certeza que deseja excluir esta categoria?')"
+                                    >
+                                        <button class="botao-usuario botao-usuario-perigo" type="submit">Excluir</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</main>
+
+<%- include('../includes/footer.ejs') %>

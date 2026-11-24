@@ -1,0 +1,399 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f9;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+.admin-cabecalho {
+    background-color: #061a2e; /* Azul-marinho escuro da imagem */
+    color: #ffffff;
+    padding: 20px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.admin-cabecalho-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Logo estilo "Viltrum Tech" da imagem */
+.admin-logo {
+    color: #00b4f0; /* Azul ciano vibrante */
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    transition: opacity 0.2s;
+}
+
+.admin-logo:hover {
+    opacity: 0.85;
+}
+
+/* Menu de Navegação */
+.admin-menu ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.admin-menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.admin-menu a:hover {
+    color: #00b4f0;
+}
+
+/* Botão estilo "Entrar" da imagem aplicado ao "Sair" */
+.admin-menu .btn-sair {
+    background-color: #00b4f0;
+    color: #05192d;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 700;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.admin-menu .btn-sair:hover {
+    background-color: #33c5f5;
+    color: #05192d;
+}
+
+/* Linha Inferior (Título e Usuário) */
+.admin-cabecalho-inferior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-titulo {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #00b4f0;
+}
+
+.admin-usuario {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.admin-usuario strong {
+    color: #ffffff;
+}
+
+/* ================= LISTA DE USUÁRIOS ================= */
+.usuarios-pagina {
+    width: 100%;
+    padding-top: 32px;
+    padding-bottom: 40px;
+}
+
+.usuarios-subtitulo {
+    margin-bottom: 20px;
+    color: #061a2e;
+    font-size: 1.25rem;
+}
+
+.usuarios-cabecalho-lista,
+.formulario-usuario-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.botao-usuario {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background-color: #00b4f0;
+    color: #05192d;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao-usuario:hover {
+    background-color: #33c5f5;
+}
+
+.botao-usuario-secundario {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+.botao-usuario-secundario:hover {
+    background-color: #cbd5e1;
+}
+
+.botao-usuario-perigo {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.botao-usuario-perigo:hover {
+    background-color: #b91c1c;
+}
+
+.usuarios-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.usuarios-acoes form {
+    margin: 0;
+}
+
+.usuarios-tabela-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(6, 26, 46, 0.08);
+}
+
+.usuarios-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.usuarios-tabela th,
+.usuarios-tabela td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.usuarios-tabela th {
+    background-color: #eaf2f8;
+    color: #061a2e;
+    font-weight: 600;
+}
+
+.usuarios-tabela tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.usuarios-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.usuarios-status.ativo {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.usuarios-status.inativo {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.usuarios-vazio {
+    padding: 18px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #475569;
+}
+
+.produto-imagem-miniatura {
+    width: 64px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.produto-imagem-preview {
+    display: block;
+    width: min(100%, 240px);
+    height: 160px;
+    margin-bottom: 12px;
+    object-fit: contain;
+}
+
+.dashboard-conteudo {
+    width: 100%;
+    padding-top: 32px;
+    padding-bottom: 40px;
+}
+
+.dashboard-indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.dashboard-card {
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(6, 26, 46, 0.08);
+}
+
+.dashboard-card h2 {
+    color: #475569;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.dashboard-numero {
+    margin-top: 12px;
+    color: #061a2e;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.dashboard-detalhe {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.dashboard-card-alerta {
+    border-left: 4px solid #dc2626;
+}
+
+.dashboard-card-alerta .dashboard-numero {
+    color: #b91c1c;
+}
+
+.dashboard-alertas {
+    margin-top: 32px;
+}
+
+.estoque-quantidade {
+    display: inline-block;
+    min-width: 36px;
+    border-radius: 999px;
+    padding: 4px 10px;
+    background-color: #dcfce7;
+    color: #166534;
+    font-weight: 600;
+    text-align: center;
+}
+
+.estoque-quantidade.estoque-baixo {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.formulario-usuario,
+.formulario-estoque {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(6, 26, 46, 0.08);
+}
+
+.formulario-usuario form,
+.formulario-estoque form {
+    display: grid;
+    gap: 10px;
+}
+
+.formulario-usuario label,
+.formulario-estoque label {
+    color: #334155;
+    font-weight: 600;
+}
+
+.formulario-usuario label span {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.formulario-usuario input,
+.formulario-usuario select,
+.formulario-estoque input,
+.formulario-estoque select {
+    width: 100%;
+    margin-bottom: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: #1e293b;
+    font: inherit;
+}
+
+.formulario-usuario input:focus,
+.formulario-usuario select:focus,
+.formulario-estoque input:focus,
+.formulario-estoque select:focus {
+    outline: 2px solid #00b4f0;
+    outline-offset: 1px;
+}
+
+.formulario-usuario-acoes {
+    justify-content: flex-start;
+    margin-top: 12px;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background-color: #061a2e;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    font-size: 0.9rem;
+    border-top: 2px solid #00b4f0;
+}
+
+@media (max-width: 600px) {
+    .usuarios-cabecalho-lista {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .formulario-usuario,
+    .formulario-estoque {
+        padding: 18px;
+    }
+}
