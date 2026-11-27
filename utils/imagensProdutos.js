@@ -21,7 +21,11 @@ function normalizarImagem(url) {
         .filter(Boolean)
         .pop();
 
-    return urlsImagensPermitidas.has(nomeArquivo) ? nomeArquivo : null;
+    if (!nomeArquivo || !/^[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|gif|webp)$/i.test(nomeArquivo)) {
+        return null;
+    }
+
+    return nomeArquivo;
 }
 
 function caminhoImagem(url) {

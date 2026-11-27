@@ -6,6 +6,22 @@
         <a class="botao-usuario" href="/categorias/novo">Nova categoria</a>
     </div>
 
+    <% if (categoriaErro) { %>
+        <div class="mensagem-erro-categoria" role="alert">
+            <%= categoriaErro %>
+        </div>
+    <% } %>
+
+    <form class="usuarios-filtro" action="/categorias" method="GET">
+        <label for="ordenar">Ordenar por</label>
+        <select id="ordenar" name="ordenar" onchange="this.form.submit()">
+            <option value="nome_az" <%= ordenacaoSelecionada === 'nome_az' ? 'selected' : '' %>>Nome de A-Z</option>
+            <option value="nome_za" <%= ordenacaoSelecionada === 'nome_za' ? 'selected' : '' %>>Nome de Z-A</option>
+            <option value="id_crescente" <%= ordenacaoSelecionada === 'id_crescente' ? 'selected' : '' %>>ID crescente</option>
+            <option value="id_decrescente" <%= ordenacaoSelecionada === 'id_decrescente' ? 'selected' : '' %>>ID decrescente</option>
+        </select>
+    </form>
+
     <% if (categorias.length === 0) { %>
         <p class="usuarios-vazio">Nenhuma categoria cadastrada.</p>
     <% } else { %>

@@ -8,12 +8,22 @@ const router = express.Router();
 // Listar usuários
 router.get('/', async (req, res) => {
     try {
+        const ordenacaoPermitida = {
+            nome_az: 'nome ASC',
+            nome_za: 'nome DESC',
+            id_crescente: 'id_usuario ASC',
+            id_decrescente: 'id_usuario DESC'
+        };
+        const ordenacao = ordenacaoPermitida[req.query.ordenar] || 'id_usuario ASC';
         const resultado = await BD.query(
-            'SELECT id_usuario AS id, nome, email, status FROM usuarios ORDER BY id_usuario'
+            `SELECT id_usuario AS id, nome, email, status
+             FROM usuarios
+             ORDER BY ${ordenacao}`
         );
 
         res.render('usuarios/index', {
-            usuarios: resultado.rows
+            usuarios: resultado.rows,
+            ordenacaoSelecionada: req.query.ordenar || 'id_crescente'
         });
     } catch (erro) {
         console.error(erro);

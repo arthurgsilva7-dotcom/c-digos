@@ -6,6 +6,16 @@
         <a class="botao-usuario" href="/produtos/novo">Novo produto</a>
     </div>
 
+    <form class="usuarios-filtro" action="/produtos" method="GET">
+        <label for="ordenar">Ordenar por</label>
+        <select id="ordenar" name="ordenar" onchange="this.form.submit()">
+            <option value="nome_az" <%= ordenacaoSelecionada === 'nome_az' ? 'selected' : '' %>>Nome de A-Z</option>
+            <option value="nome_za" <%= ordenacaoSelecionada === 'nome_za' ? 'selected' : '' %>>Nome de Z-A</option>
+            <option value="id_crescente" <%= ordenacaoSelecionada === 'id_crescente' ? 'selected' : '' %>>ID crescente</option>
+            <option value="id_decrescente" <%= ordenacaoSelecionada === 'id_decrescente' ? 'selected' : '' %>>ID decrescente</option>
+        </select>
+    </form>
+
     <% if (produtos.length === 0) { %>
         <p class="usuarios-vazio">Nenhum produto cadastrado.</p>
     <% } else { %>

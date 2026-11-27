@@ -1,4 +1,7 @@
 const express = require('express');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const BD = require('../db');
 const {
     imagensProdutos,
@@ -16,7 +19,7 @@ function validarProduto(dados) {
         typeof nome !== 'string' || !nome.trim() || nome.trim().length > 100 ||
         (typeof descricao !== 'undefined' && typeof descricao !== 'string') ||
         (typeof descricao === 'string' && descricao.trim().length > 255) ||
-        typeof url !== 'string' || !urlsImagensPermitidas.has(url) ||
+        typeof url !== 'string' || !normalizarImagem(url) ||
         typeof preco !== 'string' || !/^\d{1,8}(\.\d{1,2})?$/.test(preco.trim()) ||
         typeof quantidade !== 'string' || quantidade.trim() === '' ||
         !Number.isSafeInteger(Number(quantidade)) || Number(quantidade) < 0 ||
@@ -36,9 +39,45 @@ function validarProduto(dados) {
     };
 }
 
+async function salvarImagemNova(imagemBase64) {
+    if (typeof imagemBase64 !== 'string') {
+        return null;
+    }
+
+    const correspondencia = imagemBase64.match(/^data:image\/(jpeg|png|gif|webp);base64,(.+)$/s);
+    if (!correspondencia) {
+        throw new Error('Formato de imagem inválido.');
+    }
+
+    const extensoes = {
+        jpeg: 'jpg',
+        png: 'png',
+        gif: 'gif',
+        webp: 'webp'
+    };
+    const conteudo = Buffer.from(correspondencia[2], 'base64');
+    if (conteudo.length === 0 || conteudo.length > 5 * 1024 * 1024) {
+        throw new Error('A imagem deve ter até 5 MB.');
+    }
+
+    const nomeArquivo = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}.${extensoes[correspondencia[1]]}`;
+    await fs.promises.writeFile(
+        path.join(__dirname, '..', 'public', 'img', nomeArquivo),
+        conteudo
+    );
+    return nomeArquivo;
+}
+
 // Listar produtos
 router.get('/', async (req, res) => {
     try {
+        const ordenacaoPermitida = {
+            nome_az: 'p.nome ASC',
+            nome_za: 'p.nome DESC',
+            id_crescente: 'p.id_produto ASC',
+            id_decrescente: 'p.id_produto DESC'
+        };
+        const ordenacao = ordenacaoPermitida[req.query.ordenar] || 'p.id_produto ASC';
         const resultado = await BD.query(`
             SELECT
                 p.id_produto,
@@ -51,7 +90,7 @@ router.get('/', async (req, res) => {
                 c.nome AS categoria_nome
             FROM produtos p
             JOIN categorias c ON c.id_categoria = p.id_categoria
-            ORDER BY p.id_produto
+            ORDER BY ${ordenacao}
         `);
 
         const produtos = resultado.rows.map((produto) => ({
@@ -61,7 +100,8 @@ router.get('/', async (req, res) => {
 
         res.render('produtos/index', {
             titulo: 'Produtos',
-            produtos
+            produtos,
+            ordenacaoSelecionada: req.query.ordenar || 'id_crescente'
         });
     } catch (erro) {
         console.error(erro);
@@ -89,12 +129,23 @@ router.get('/novo', async (req, res) => {
 
 // Cadastrar produto
 router.post('/', async (req, res) => {
-    const produto = validarProduto(req.body);
+    const dados = {
+        ...req.body,
+        url: req.body.imagemNova ? 'imagem-nova.jpg' : req.body.url
+    };
+    const produto = validarProduto(dados);
     if (!produto) {
         return res.status(400).send('Preencha os dados do produto com valores válidos.');
     }
 
     try {
+        if (req.body.imagemNova) {
+            produto.url = await salvarImagemNova(req.body.imagemNova);
+            if (!produto.url) {
+                return res.status(400).send('Selecione uma imagem válida.');
+            }
+        }
+
         await BD.query(
             `INSERT INTO produtos
                 (nome, descricao, url, preco, quantidade, id_categoria)
@@ -112,6 +163,12 @@ router.post('/', async (req, res) => {
         res.redirect('/produtos');
     } catch (erro) {
         console.error(erro);
+        if (
+            erro.message === 'Formato de imagem inválido.' ||
+            erro.message === 'A imagem deve ter até 5 MB.'
+        ) {
+            return res.status(400).send(erro.message);
+        }
         if (erro.code === '23503') {
             return res.status(400).send('A categoria selecionada não existe.');
         }
@@ -164,12 +221,23 @@ router.post('/:id/editar', async (req, res) => {
         return res.status(400).send('Identificador de produto inválido.');
     }
 
-    const produto = validarProduto(req.body);
+    const dados = {
+        ...req.body,
+        url: req.body.imagemNova ? 'imagem-nova.jpg' : req.body.url
+    };
+    const produto = validarProduto(dados);
     if (!produto) {
         return res.status(400).send('Preencha os dados do produto com valores válidos.');
     }
 
     try {
+        if (req.body.imagemNova) {
+            produto.url = await salvarImagemNova(req.body.imagemNova);
+            if (!produto.url) {
+                return res.status(400).send('Selecione uma imagem válida.');
+            }
+        }
+
         const resultado = await BD.query(
             `UPDATE produtos
              SET nome = $1, descricao = $2, url = $3, preco = $4,
@@ -194,6 +262,12 @@ router.post('/:id/editar', async (req, res) => {
         res.redirect('/produtos');
     } catch (erro) {
         console.error(erro);
+        if (
+            erro.message === 'Formato de imagem inválido.' ||
+            erro.message === 'A imagem deve ter até 5 MB.'
+        ) {
+            return res.status(400).send(erro.message);
+        }
         if (erro.code === '23503') {
             return res.status(400).send('A categoria selecionada não existe.');
         }

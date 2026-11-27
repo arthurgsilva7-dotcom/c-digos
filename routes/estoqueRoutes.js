@@ -14,6 +14,13 @@ const quantidadeValida = (valor) => (
 // Consultar estoque
 router.get('/', async (req, res) => {
     try {
+        const ordenacaoPermitida = {
+            nome_az: 'p.nome ASC',
+            nome_za: 'p.nome DESC',
+            id_crescente: 'e.id_produto ASC',
+            id_decrescente: 'e.id_produto DESC'
+        };
+        const ordenacao = ordenacaoPermitida[req.query.ordenar] || 'p.nome ASC';
         const resultado = await BD.query(`
             SELECT
                 e.id_estoque,
@@ -23,11 +30,12 @@ router.get('/', async (req, res) => {
                 p.nome AS produto_nome
             FROM estoque e
             JOIN produtos p ON p.id_produto = e.id_produto
-            ORDER BY p.nome
+            ORDER BY ${ordenacao}
         `);
 
         res.render('estoque/index', {
-            estoque: resultado.rows
+            estoque: resultado.rows,
+            ordenacaoSelecionada: req.query.ordenar || 'nome_az'
         });
     } catch (erro) {
         console.error(erro);

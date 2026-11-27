@@ -7,13 +7,26 @@ const router = express.Router();
 // Listar categorias
 router.get('/', async (req, res) => {
     try {
+        const ordenacaoPermitida = {
+            nome_az: 'nome ASC',
+            nome_za: 'nome DESC',
+            id_crescente: 'id_categoria ASC',
+            id_decrescente: 'id_categoria DESC'
+        };
+        const ordenacao = ordenacaoPermitida[req.query.ordenar] || 'id_categoria ASC';
         const resultado = await BD.query(
-            'SELECT id_categoria, nome, descricao FROM categorias ORDER BY id_categoria'
+            `SELECT id_categoria, nome, descricao
+             FROM categorias
+             ORDER BY ${ordenacao}`
         );
+        const categoriaErro = req.session.categoriaErro || null;
+        delete req.session.categoriaErro;
 
         res.render('categorias/index', {
             titulo: 'Categorias',
-            categorias: resultado.rows
+            categorias: resultado.rows,
+            ordenacaoSelecionada: req.query.ordenar || 'id_crescente',
+            categoriaErro
         });
     } catch (erro) {
         console.error(erro);
@@ -141,9 +154,9 @@ router.post('/:id/excluir', async (req, res) => {
                 .map((produto) => `${produto.id_produto} - ${produto.nome}`)
                 .join(', ');
 
-            return res.status(409).send(
-                `Não é possível excluir esta categoria. Remova ou mova primeiro os produtos vinculados: ${listaProdutos}.`
-            );
+            req.session.categoriaErro =
+                `Não é possível excluir esta categoria porque existem produtos cadastrados nela: ${listaProdutos}.`;
+            return res.redirect('/categorias');
         }
 
         const resultado = await BD.query(
@@ -159,9 +172,9 @@ router.post('/:id/excluir', async (req, res) => {
     } catch (erro) {
         console.error(erro);
         if (erro.code === '23503') {
-            return res.status(409).send(
-                'Não é possível excluir esta categoria porque ela está vinculada a produtos. Atualize a página e tente novamente.'
-            );
+            req.session.categoriaErro =
+                'Não é possível excluir esta categoria porque existem produtos cadastrados nela.';
+            return res.redirect('/categorias');
         }
         res.status(500).send(
             'Erro ao excluir categoria.'

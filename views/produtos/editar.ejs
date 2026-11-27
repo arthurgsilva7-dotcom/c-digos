@@ -24,8 +24,9 @@
                 value="<%= produto.descricao || '' %>"
             >
 
-            <label for="url">Imagem do produto</label>
-            <select id="url" name="url" required>
+            <label for="url">Imagem existente</label>
+            <select id="url" name="url">
+                <option value="">Nenhuma imagem existente</option>
                 <% imagens.forEach((imagem) => { %>
                     <option
                         value="<%= imagem.url %>"
@@ -33,6 +34,15 @@
                     ><%= imagem.produto %></option>
                 <% }) %>
             </select>
+
+            <label for="imagemNova">Ou escolha uma imagem nova no computador</label>
+            <input
+                id="imagemNova"
+                name="imagemArquivo"
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+            >
+            <input id="imagemNovaBase64" name="imagemNova" type="hidden">
             <% if (imagemSrc) { %>
                 <img
                     id="produto-imagem-preview"
@@ -87,10 +97,40 @@
 
 <script>
     const campoImagemProduto = document.getElementById('url');
+    const campoImagemNova = document.getElementById('imagemNova');
+    const imagemNovaBase64 = document.getElementById('imagemNovaBase64');
     const previaImagemProduto = document.getElementById('produto-imagem-preview');
 
     campoImagemProduto.addEventListener('change', () => {
-        previaImagemProduto.src = `/img/${campoImagemProduto.value}`;
+        campoImagemNova.value = '';
+        imagemNovaBase64.value = '';
+        previaImagemProduto.hidden = !campoImagemProduto.value;
+        if (campoImagemProduto.value) {
+            previaImagemProduto.src = `/img/${campoImagemProduto.value}`;
+        }
+    });
+
+    campoImagemNova.addEventListener('change', () => {
+        const arquivo = campoImagemNova.files[0];
+        if (!arquivo) {
+            imagemNovaBase64.value = '';
+            return;
+        }
+        if (arquivo.size > 5 * 1024 * 1024) {
+            alert('A imagem deve ter até 5 MB.');
+            campoImagemNova.value = '';
+            imagemNovaBase64.value = '';
+            return;
+        }
+
+        const leitor = new FileReader();
+        leitor.onload = () => {
+            campoImagemProduto.value = '';
+            imagemNovaBase64.value = leitor.result;
+            previaImagemProduto.src = leitor.result;
+            previaImagemProduto.hidden = false;
+        };
+        leitor.readAsDataURL(arquivo);
     });
 </script>
 
