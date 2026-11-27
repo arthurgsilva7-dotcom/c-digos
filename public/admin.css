@@ -123,7 +123,8 @@ body {
     font-size: 1.25rem;
 }
 
-.mensagem-erro-categoria {
+.mensagem-erro-categoria,
+.mensagem-erro-produto {
     margin-bottom: 16px;
     padding: 12px 16px;
     border: 1px solid #fecaca;

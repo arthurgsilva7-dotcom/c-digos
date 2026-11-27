@@ -6,6 +6,12 @@
         <a class="botao-usuario" href="/produtos/novo">Novo produto</a>
     </div>
 
+    <% if (produtoErro) { %>
+        <div class="mensagem-erro-produto" role="alert">
+            <%= produtoErro %>
+        </div>
+    <% } %>
+
     <form class="usuarios-filtro" action="/produtos" method="GET">
         <label for="ordenar">Ordenar por</label>
         <select id="ordenar" name="ordenar" onchange="this.form.submit()">

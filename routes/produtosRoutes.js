@@ -98,10 +98,14 @@ router.get('/', async (req, res) => {
             imagem_src: caminhoImagem(produto.url)
         }));
 
+        const produtoErro = req.session.produtoErro || null;
+        delete req.session.produtoErro;
+
         res.render('produtos/index', {
             titulo: 'Produtos',
             produtos,
-            ordenacaoSelecionada: req.query.ordenar || 'id_crescente'
+            ordenacaoSelecionada: req.query.ordenar || 'id_crescente',
+            produtoErro
         });
     } catch (erro) {
         console.error(erro);
@@ -292,9 +296,9 @@ router.post('/:id/excluir', async (req, res) => {
             const idsEstoque = estoque.rows
                 .map((item) => item.id_estoque)
                 .join(', ');
-            return res.status(409).send(
-                `Não é possível excluir este produto porque está vinculado aos registros de estoque: ${idsEstoque}.`
-            );
+            req.session.produtoErro =
+                `Não é possível excluir este produto porque está vinculado ao estoque (registro: ${idsEstoque}).`;
+            return res.redirect('/produtos');
         }
 
         const resultado = await BD.query(
@@ -310,9 +314,9 @@ router.post('/:id/excluir', async (req, res) => {
     } catch (erro) {
         console.error(erro);
         if (erro.code === '23503') {
-            return res.status(409).send(
-                'Não é possível excluir este produto porque há outros registros vinculados.'
-            );
+            req.session.produtoErro =
+                'Não é possível excluir este produto porque há outros registros vinculados.';
+            return res.redirect('/produtos');
         }
         res.status(500).send('Erro ao excluir produto.');
     }
